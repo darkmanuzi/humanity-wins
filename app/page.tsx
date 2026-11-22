@@ -291,6 +291,7 @@ export default function Home() {
         <div className="goFundMeSignal" aria-hidden="true"><span>21</span><i/><span>1</span><i/><span>WORLD</span></div>
         <a className="checkoutButton goFundMeButton" href={GOFUNDME_URL} target="_blank" rel="noopener noreferrer">{g.cta}<span aria-hidden="true">↗</span></a>
         <p className="checkoutNote">{g.note}</p>
+        <a className="checkoutButton goFundMeButton" href="https://buymeacoffee.com/humanitywins" target="_blank" rel="noopener noreferrer">Buy Me a Coffee<span aria-hidden="true">↗</span></a>
         <p className="supportLegal">{s.important}</p>
       </div>
     </section>
