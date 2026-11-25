@@ -84,3 +84,32 @@
 @media(max-width:560px){.christmasHero{padding:120px 24px 55px!important;gap:38px}.christmasHero h1{font-size:58px}.christmasHero .eyebrow{font-size:9px;line-height:1.8}.christmasLive{font-size:9px;letter-spacing:.08em;margin-top:20px}.seasonalWish{font-size:23px}.seasonalUniversal{font-size:14px}.christmasHero .heroActions{display:grid}.christmasHero .button,.christmasHero .outlineButton{font-size:9px;min-height:48px;padding:15px 13px}.humanitySignature{font-size:13px}.christmasCaption>strong{font-size:24px}.originalWorldFeature{grid-template-columns:1fr;gap:22px}.originalWorldFeature>img{width:110px;height:110px}.originalWorldActions{gap:18px}.christmasGrid{grid-template-columns:1fr}.christmasEdition{min-height:235px}.christmasFilter{flex-direction:column;align-items:stretch;gap:14px;margin-top:32px}.christmasFilter>p{margin-bottom:0}.christmasSection h2{font-size:39px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
 
+
+.analyticsSettings {
+  padding: 1rem max(1rem, 8vw);
+  text-align: center;
+  background: #02060b;
+  color: #f3ead8;
+}
+
+.analyticsSettings summary {
+  cursor: pointer;
+}
+
+.analyticsSettings button,
+.analyticsSettings a {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  background: transparent;
+  color: inherit;
+  padding: .45rem .75rem;
+  margin: .25rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.analyticsSettings button[aria-pressed="true"] {
+  color: #02060b;
+  background: #f3ead8;
+}
