@@ -258,7 +258,7 @@ export default function Home() {
     <a className="skipLink" href="#top">{holidayCopy[lang].skip}</a>
     <header className="topbar">
       <a className="brand" href="#top">HUMANITY WINS</a>
-      <nav><a href="#world">World Version</a><a href="#christmas">{holidayCopy[lang].nav}</a><a href="#mission">{t.nav[0]}</a><a href="#versions">{t.nav[1]}</a><a href="#support">Support</a><a href="#wall">Wall</a><a href="#transparency">Transparency</a><a href="#contact">{t.nav[3]}</a></nav>
+      <nav><a href="#world">World Version</a><a href="#christmas">{holidayCopy[lang].nav}</a><a href="#mission">{t.nav[0]}</a><a href="#versions">{t.nav[1]}</a><a href="#support">Support</a><a href="#wall">Wall</a><a href="#voices-of-humanity">Voices of Humanity</a><a href="#transparency">Transparency</a><a href="#contact">{t.nav[3]}</a></nav>
       <select aria-label="Language" value={lang} onChange={e => setLang(e.target.value as Lang)}><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="bs">BS</option></select>
     </header>
 
@@ -297,6 +297,23 @@ export default function Home() {
     </section>
 
     <section className="wallSection" id="wall"><div className="sectionHeading"><p className="sectionNo">07 — {s.wallKicker}</p><h2>{s.wallTitle}</h2><p>{s.wallLead}</p></div><div className="foundingWall"><div className="foundingHeader"><span>2026</span><h3>{s.foundingTitle}</h3><p>{s.foundingLead}</p></div><div className="wallEmpty"><div className="flagRibbon" aria-hidden="true"><span>🇩🇪</span><span>🇧🇦</span><span>🇺🇦</span><span>🇵🇱</span><span>🇹🇷</span><span>🇬🇷</span><span>🇮🇹</span><span>🇫🇷</span><span>🇪🇸</span><span>🇧🇷</span><span>🇯🇵</span><span>🇺🇸</span></div><article className="supporterSpotlight"><p className="supporterBadge">Unterstützer der ersten Stunde</p><h4>Denny Böhme</h4><p className="supporterLocation">Deutschland · Gemeinsam mit</p><div className="supporterCompanies"><a href="https://www.kreditwelt.de/" target="_blank" rel="noopener noreferrer" aria-label="Kreditwelt GmbH besuchen"><img src="/kreditwelt-logo.svg" alt="Kreditwelt GmbH"/><span>Kreditwelt GmbH ↗</span></a><a href="https://www.sanierungswelt.immo/" target="_blank" rel="noopener noreferrer" aria-label="Sanierungswelt UG besuchen"><img src="/sanierungswelt-logo.svg" alt="Sanierungswelt UG"/><span>Sanierungswelt UG ↗</span></a></div></article><p>{s.equality}</p></div></div></section>
+
+        <section className="wallSection" id="voices-of-humanity" aria-labelledby="radio-wall-title">
+      <div className="sectionHeading"><h2 id="radio-wall-title">Voices of Humanity</h2><p>{{de:"Unser Dank gilt den Radios und Musikplattformen, die unsere Friedensbotschaft von Anfang an unterstützt haben.",en:"Our thanks to the radio stations and music platforms that supported our message of peace from the beginning.",fr:"Merci aux radios et plateformes musicales qui soutiennent notre message de paix depuis le début.",es:"Gracias a las radios y plataformas musicales que han apoyado nuestro mensaje de paz desde el principio.",bs:"Hvala radijskim stanicama i muzičkim platformama koje od početka podržavaju našu poruku mira."}[lang]}</p></div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 220px),1fr))",gap:"16px",margin:"24px auto",maxWidth:"1100px"}}>
+        {[
+          {name:"AshRaven Radio",url:"https://ashravenmedia.com/radio/",note:{de:"USA · Ausstrahlung angekündigt",en:"USA · Broadcast announced",fr:"États-Unis · Diffusion annoncée",es:"EE. UU. · Emisión anunciada",bs:"SAD · Najavljeno emitovanje"}},
+          {name:"Rent my Radio",url:"https://rent-my-radio.de/",note:{de:"Deutschland · Song freigegeben",en:"Germany · Song approved",fr:"Allemagne · Titre approuvé",es:"Alemania · Canción aprobada",bs:"Njemačka · Pjesma odobrena"}},
+          {name:"THE DIAL.music",url:"https://thedial.music/",note:{de:"Musikplattform · Song freigegeben",en:"Music platform · Song approved",fr:"Plateforme musicale · Titre approuvé",es:"Plataforma musical · Canción aprobada",bs:"Muzička platforma · Pjesma odobrena"}},
+          {name:"Wired AIR Signal",url:null,note:{de:"US Edition · In Rotation",en:"US Edition · In rotation",fr:"Édition américaine · En rotation",es:"Edición estadounidense · En rotación",bs:"Američko izdanje · U rotaciji"}},
+          {name:"ZIPPO Radio",url:null,note:{de:"Sonntagsplaylist bestätigt",en:"Sunday playlist confirmed",fr:"Playlist du dimanche confirmée",es:"Playlist dominical confirmada",bs:"Nedjeljna lista potvrđena"}}
+        ].map(station => <article key={station.name} style={{padding:"24px",border:"1px solid rgba(218,171,93,.45)",borderRadius:"12px",background:"linear-gradient(145deg,rgba(218,171,93,.09),transparent)",textAlign:"left"}}>
+          <h3 style={{fontSize:"1.3rem",margin:"0 0 12px"}}>{station.name}</h3><p style={{fontSize:"1rem",margin:"0 0 12px"}}>{station.note[lang]}</p>
+          {station.url && <a href={station.url} target="_blank" rel="noopener noreferrer" style={{color:"inherit",textDecoration:"underline",textUnderlineOffset:"4px"}}>{{de:"Sender besuchen",en:"Visit station",fr:"Visiter la station",es:"Visitar la emisora",bs:"Posjeti stanicu"}[lang]}</a>}
+        </article>)}
+      </div>
+      <p style={{textAlign:"center",fontStyle:"italic",fontSize:"1.1rem"}}>“You gave our music a voice. We will never forget.”</p>
+    </section>
 
     <section className="transparency" id="transparency"><div className="transparencyIntro"><p className="sectionNo">08 — {s.transparencyKicker}</p><h2>{s.transparencyTitle}</h2><p>{s.transparencyLead}</p></div><div className="transparencyGrid"><article><span>{s.sold}</span><strong>—</strong></article><article><span>{s.committed}</span><strong>$0.30</strong></article><article><span>{s.generated}</span><strong>—</strong></article><article><span>{s.transferred}</span><strong>—</strong></article><article className="recipientCard"><span>{s.recipient}</span><strong>{s.recipientTbd}</strong></article></div><p className="transparencyNote">{s.reporting}</p></section>
 
